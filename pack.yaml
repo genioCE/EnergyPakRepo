@@ -1,0 +1,28 @@
+pack: EnergyPack
+version: 0.1.0
+owner: genioCE
+contacts: [ "brian@hewesguyen.com" ]
+audience: ["CIO","VP Ops","Platform","Data Eng"]
+outcomes:
+  - Daily production close by field/lease/well with reconciliation
+  - SCADA reliability: freshness/lag, drop-rate, downtime Pareto
+  - Semantic wellfile search across PDFs/TIF/CSV
+data_sources:
+  realtime: ["OPC UA", "MQTT", "Historian export"]
+  batch: ["CSV/S3", "Accounting DB (CDC)", "Wellfile PDFs"]
+privacy_class: "Operational (no PII)"
+slos:
+  freshness_stream_p95: "≤ 30s"
+  batch_close: "≤ 2h"
+  pipeline_success: "≥ 99.5%"
+  mttr: "< 30m"
+genio:
+  rag_collections: ["pack_energy_kb","pack_energy_ops"]
+  prompts:
+    qa_system: "Answer with well names/IDs and cite sources; if low confidence, ask for clarification."
+  truth_anchors: ["energy.truth_daily_close_totals","energy.truth_well_master"]
+security:
+  keycloak_realm: "genio-energy"
+  roles: ["viewer","analyst","ops","admin"]
+  vault_paths: ["kv/genio/pack/energy/*"]
+  opa_policies: ["security/policy/data_access.rego"]

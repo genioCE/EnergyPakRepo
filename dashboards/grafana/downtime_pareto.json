@@ -1,0 +1,22 @@
+{
+  "title": "Downtime Pareto",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "text",
+      "title": "Instructions",
+      "gridPos": {
+        "w": 24,
+        "h": 6,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Replace this with a bar chart of downtime by reason_code over the selected window.\n\nExample SQL (Trino):\n```sql\nSELECT reason_code, sum(duration_s)/3600.0 AS hours\nFROM iceberg.fct_energy.fct_downtime_events\nWHERE start_ts >= now() - interval '7' day\nGROUP BY 1 ORDER BY hours DESC LIMIT 10;\n```"
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

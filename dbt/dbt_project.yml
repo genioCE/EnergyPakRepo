@@ -1,0 +1,14 @@
+name: "energypack"
+version: "0.1.0"
+config-version: 2
+profile: "energypack"
+model-paths: ["models"]
+models:
+  energypack:
+    +materialized: table
+    staging:
+      +schema: stg_energy
+    facts:
+      +schema: fct_energy
+    dims:
+      +schema: dim_energy

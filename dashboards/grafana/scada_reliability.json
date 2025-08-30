@@ -1,0 +1,22 @@
+{
+  "title": "SCADA Reliability",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "text",
+      "title": "Freshness & Drop Rate",
+      "gridPos": {
+        "w": 24,
+        "h": 6,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Attach PromQL panels for `pack:freshness_seconds_p95` and drop-rate per well/topic.\n\nPromQL example:\n```\nhistogram_quantile(0.95, sum(rate(freshness_bucket[5m])) by (le))\n```\n"
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

@@ -1,0 +1,14 @@
+groups:
+- name: energypack_slo
+  rules:
+    - record: pack:freshness_seconds_p95
+      expr: histogram_quantile(0.95, sum(rate(freshness_bucket[5m])) by (le))
+    - alert: EnergyPackFreshnessBreach
+      expr: pack:freshness_seconds_p95 > 30
+      for: 10m
+      labels: { severity: page }
+      annotations: { summary: "EnergyPack stream freshness >30s for 10m" }
+    - alert: EnergyPackPipelineFailures
+      expr: sum(rate(pipeline_failures_total[15m])) > 0
+      for: 15m
+      labels: { severity: page }
